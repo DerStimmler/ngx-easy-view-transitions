@@ -7,4 +7,4 @@ allowBuilds:
   nx: true
   unrs-resolver: true
 
-minimumReleaseAge: 1440 #24h
+minimumReleaseAge: 2880 #48h
