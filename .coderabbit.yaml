@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+
+reviews:
+  # Low noise: only high-impact findings are posted inline.
+  profile: quiet
+  # CodeRabbit never approves or requests changes, so it does not affect merging.
+  auto_approvals:
+    enabled: false
+
+  high_level_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+  poem: false
+
+  auto_review:
+    # Open-source reviews are rate limited: request follow-up reviews once a batch of fixes is pushed.
+    auto_incremental_review: false
+    ignore_usernames:
+      - 'renovate[bot]'
+
+  # CodeRabbit already skips lock files, build output, images and other binaries.
+  path_filters:
+    - '!LICENSE.md'
+    - '!**/coverage/**'
+
+  path_instructions:
+    - path: '**/*'
+      instructions: |
+        Report bugs, security problems and breaking changes.
+        ESLint and Prettier run in CI, so skip style and formatting.
+    - path: 'ngx-easy-view-transitions/src/**/*.ts'
+      instructions: |
+        This is the published Angular library.
+        - Peer dependencies allow Angular >=19, so flag APIs that are newer than Angular 19.
+        - Flag breaking changes to exports in `index.ts`, directive selectors, inputs and public types.
+        - Keep it SSR safe: use the injected `DOCUMENT` and `Renderer2` rather than browser globals.
+        - Check values that are interpolated into CSS rules or style elements.
+    - path: 'demo/**'
+      instructions: |
+        Demo app published to GitHub Pages, not part of the npm package.
+        Focus on broken behaviour and wrong usage of the library API.
+    - path: '**/*.md'
+      instructions: |
+        Check that code examples and API names match the library source.
+    - path: '.github/workflows/**'
+      instructions: |
+        Check permissions, secret exposure and script injection.
+        `publish-package.yml` releases to npm on `v*` tags.
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: 'Use Conventional Commits, for example `fix(lib): handle empty keyframes`.'
+    description:
+      mode: 'off'
+    docstrings:
+      mode: 'off'
+
+  finishing_touches:
+    docstrings:
+      enabled: false
+    unit_tests:
+      enabled: false
+
+  tools:
+    # CI already runs ESLint with the Nx workspace configuration.
+    eslint:
+      enabled: false
+
+chat:
+  art: false
