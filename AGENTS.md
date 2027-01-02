@@ -1,35 +1,4 @@
-# Agent instructions
-
-`ngx-easy-view-transitions` is an Angular library for the View Transitions API, built in an Nx workspace with pnpm.
-
-## Layout
-
-- `ngx-easy-view-transitions/`: the published library. Public API is `src/index.ts`.
-- `demo/`: demo app, deployed to GitHub Pages on every push to `main`.
-- `README.md`: user documentation, also shipped with the npm package.
-
-## Commands
-
-Use the Node version in `.node-version` and the pnpm version in `package.json`.
-
-```bash
-pnpm install
-pnpm build --configuration=production
-pnpm test
-pnpm lint
-pnpm exec prettier . --check
-```
-
-There are no spec files yet, so `pnpm test` passes without testing anything.
-
-## Rules
-
-- Use Conventional Commits.
-- The library supports Angular >=19. CI builds it against 19 to 22.
-- Update `README.md` when the public API changes.
-- Pushing a `v*` tag publishes to npm. Do not push tags unless asked.
-
-## CodeRabbit
+# CodeRabbit
 
 CodeRabbit reviews pull requests, configured in `.coderabbit.yaml`. Its open-source reviews are rate limited.
 
