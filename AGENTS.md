@@ -38,4 +38,4 @@ CodeRabbit reviews pull requests, configured in `.coderabbit.yaml`. Its open-sou
 - On a rate limit, do not retry right away. Tell the user.
 - Verify each finding before changing code. If you reject one, reply on its thread with the reason.
 - After fixes, request another review only once the whole batch is pushed.
-- Do not call a PR reviewed unless CodeRabbit posted a review. A green `CodeRabbit` check is not proof: it also passes when the review was skipped or rate limited.
+- Do not call a PR reviewed unless CodeRabbit posted a review. The `CodeRabbit` check is not proof: it does not fail when the review is skipped or rate limited.
