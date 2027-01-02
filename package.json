@@ -87,7 +87,7 @@
     "@angular/forms": "22.0.7",
     "@angular/platform-browser": "22.0.7",
     "@angular/platform-browser-dynamic": "22.0.7",
-    "@angular/platform-server": "22.0.7",
+    "@angular/platform-server": "22.2.1",
     "@angular/router": "22.0.7",
     "@angular/ssr": "22.0.7",
     "express": "^4.21.2",
